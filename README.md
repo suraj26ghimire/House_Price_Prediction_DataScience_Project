@@ -1,16 +1,20 @@
 # House_Price_Prediction_DataScience_Project
 House Price Prediction
+
 Project Overview
 This project predicts house prices using machine learning. It analyzes
 property details and estimates a house's price through a Streamlit web
 application.
+
 Objectives
+
 - Explore and understand the house-price dataset.
 - Clean missing and duplicate data.
 - Perform exploratory data analysis (EDA).
 - Prepare features for machine learning.
 - Train and compare prediction models.
 - Build an application that predicts house prices.
+  
 Dataset
 The original dataset contains 7,045 records and 13 columns. After
 removing duplicate rows, 7,001 records remained.
@@ -36,6 +40,7 @@ scaled.
 Machine Learning Models
 Two models were trained and evaluated: - Linear Regression - Random
 Forest Regressor
+
 
 Random Forest hyperparameters were also tuned using Randomized Search
 with cross-validation.
