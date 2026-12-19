@@ -67,15 +67,16 @@ Technologies Used
 - Joblib
 - Streamlit
 - Git and GitHub
+  
 Project Folder Structure
 The project files are stored together in one folder:
-DataScience Project/
+'''DataScience Project/
 ├── app.py
 ├── house_price_model.pkl
 ├── house_price_prediction.csv
 ├── HousePricePredicition.ipynb
 ├── requirements.txt
-└── README.md
+└── README.md,,,
 Running the Application
 Open a terminal in the project folder and start the Streamlit
 application using the project's app.py file. The application will
