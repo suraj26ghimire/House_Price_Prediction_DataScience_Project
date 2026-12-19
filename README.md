@@ -1,4 +1,5 @@
 House Price Prediction Using Machine Learning
+
 Project Overview
 This project uses machine learning to estimate house prices from
 property details such as area, bedrooms, bathrooms, age, location,
@@ -41,6 +42,7 @@ Random Forest hyperparameters were tuned using RandomizedSearchCV.
 
 Best Random Forest parameters: - Number of estimators: 200 - Maximum
 depth: 20 - Minimum samples split: 5 - Minimum samples leaf: 2
+
 Model Evaluation
   Metric       Linear Regression   Tuned Random Forest
   MAE                  30,098.82             27,976.06
