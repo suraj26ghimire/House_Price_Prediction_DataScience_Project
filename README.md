@@ -1,62 +1,123 @@
-House Price Prediction Using Machine Learning
+# House Price Prediction Using Machine Learning
 
-Project Overview
-This project uses machine learning to estimate house prices from
-property details such as area, bedrooms, bathrooms, age, location,
-furnishing status, property type, parking spaces, garden availability,
-and distance from the city centre.
+## 1. Project Overview
 
-A Streamlit web application allows users to enter property information
-and receive an estimated house price.
-Project Objectives
-- Understand and analyze house-price data.
-- Clean and prepare the dataset.
-- Perform Exploratory Data Analysis (EDA).
-- Create useful features for prediction.
-- Train and compare machine learning models.
-- Build a Streamlit application for house-price prediction.
-Dataset
-The project uses house_price_prediction.csv.
+House Price Prediction is a machine learning project that estimates property prices based on different housing features such as area, bedrooms, bathrooms, location, property type, furnishing status, and other facilities.
 
-The original dataset contained 7,045 records and 13 columns. After
-removing duplicate records, 7,001 records remained.
-Data Cleaning and EDA
-The project included: - Checking and handling missing values. - Filling
-missing numerical values with the median. - Filling missing categorical
-values with the mode. - Removing duplicate records. - Cleaning
-inconsistent categorical values. - Exploring distributions and
-relationships using visualizations. - Checking potential outliers.
-Feature Engineering and Preprocessing
-Three additional features were created: - Total Room: Bedrooms plus
-bathrooms. - Area Per Bedroom: Area divided by the number of
-bedrooms. - Bathrooms per Bedroom: Bathrooms divided by the number
-of bedrooms.
+The project uses machine learning algorithms to analyze property data and predict house prices. A Streamlit web application is also developed to allow users to enter property details and receive predicted prices.
 
-Categorical features were transformed using Label Encoding. Numerical
-features were scaled using StandardScaler.
-Machine Learning Models
-The following models were trained and evaluated: - Linear Regression -
-Random Forest Regressor
+## 2. Project Objectives
 
-Random Forest hyperparameters were tuned using RandomizedSearchCV.
+- Analyze and understand the house-price dataset.
+- Perform data cleaning and preprocessing.
+- Conduct Exploratory Data Analysis (EDA).
+- Identify important features affecting house prices.
+- Develop machine learning prediction models.
+- Compare and evaluate model performance.
+- Build a user-friendly Streamlit application.
 
-Best Random Forest parameters: - Number of estimators: 200 - Maximum
-depth: 20 - Minimum samples split: 5 - Minimum samples leaf: 2
+## 3. Dataset Description
 
-Model Evaluation
-  Metric       Linear Regression   Tuned Random Forest
-  MAE                  30,098.82             27,976.06
-MSE           2,010,378,750.94      1,602,236,828.16
-RMSE                 44,837.25             40,027.95
-R² Score                0.8943                0.9158
+The project uses a house-price dataset containing 7,045 original records and 13 columns.
 
-The tuned Random Forest achieved better results than Linear Regression
-on these test-set metrics and was selected for the Streamlit
-application.
-Streamlit Application
-The Streamlit application collects property details from users and uses
-the saved model and preprocessing objects to estimate the house price.
-Technologies Used
+After removing duplicate records, 7,001 records remained.
+
+The dataset includes the following features:
+
+- House ID
+- Property Code
+- Area (Square Feet)
+- Bedrooms
+- Bathrooms
+- Age of House
+- Location
+- Furnishing Status
+- Property Type
+- Parking Spaces
+- Garden Availability
+- Distance to City Center
+- Price
+
+## 4. Data Cleaning and Exploratory Data Analysis
+
+The following activities were performed:
+
+- Checked and handled missing values.
+- Filled numerical missing values using the median.
+- Filled categorical missing values using the mode.
+- Identified and removed duplicate records.
+- Cleaned inconsistent categorical values.
+- Analyzed numerical and categorical features.
+- Created histograms, count plots, and boxplots.
+- Analyzed correlations using a heatmap.
+- Identified potential outliers.
+
+## 5. Feature Engineering and Preprocessing
+
+Three additional features were created:
+
+- Total Room
+- Area Per Bedroom
+- Bathrooms per Bedroom
+
+Categorical features were transformed using Label Encoding, while numerical features were standardized using StandardScaler.
+
+## 6. Machine Learning Models
+
+Two machine learning algorithms were implemented:
+
+**Linear Regression:** Used as the baseline model for house-price prediction.
+
+**Random Forest Regressor:** Used to predict house prices by learning relationships between multiple property features.
+
+Hyperparameter tuning was performed using RandomizedSearchCV.
+
+### Best Random Forest Parameters
+
+- Number of Estimators: 200
+- Maximum Depth: 20
+- Minimum Samples Split: 5
+- Minimum Samples Leaf: 2
+
+## 7. Model Evaluation
+
+The models were evaluated using MAE, MSE, RMSE, and R² Score.
+
+| Evaluation Metric | Linear Regression | Tuned Random Forest |
+|---|---:|---:|
+| MAE | 30,098.82 | 27,976.06 |
+| MSE | 2,010,378,750.94 | 1,602,236,828.16 |
+| RMSE | 44,837.25 | 40,027.95 |
+| R² Score | 0.8943 | 0.9158 |
+
+The tuned Random Forest model performed better than Linear Regression across all four test-set evaluation metrics.
+
+It achieved an R² score of approximately 91.58% and was selected for the Streamlit application.
+
+## 8. Feature Importance Analysis
+
+Feature importance was analyzed using the Random Forest model.
+
+The analysis identified Area_Sqft and Total Room as the two most influential features in the trained model.
+
+A horizontal bar chart was created to visualize and compare the importance of the features.
+
+## 9. Streamlit Web Application
+
+A web application was developed using Streamlit.
+
+Users can:
+
+- Enter property details.
+- Select property location.
+- Select furnishing status and property type.
+- Enter bedrooms, bathrooms, and other property information.
+- Generate an estimated house price.
+
+The saved Random Forest model and preprocessing objects are used to generate predictions.
+
+## 10. Technologies Used
+
 - Python
 - Jupyter Notebook
 - Pandas
@@ -67,22 +128,31 @@ Technologies Used
 - Joblib
 - Streamlit
 - Git and GitHub
-  
-Project Folder Structure
-The project files are stored together in one folder:
-'''DataScience Project/
-├── app.py
-├── house_price_model.pkl
-├── house_price_prediction.csv
-├── HousePricePredicition.ipynb
-├── requirements.txt
-└── README.md,,,
-Running the Application
-Open a terminal in the project folder and start the Streamlit
-application using the project's app.py file. The application will
-provide a local web address that can be opened in a browser.
-Conclusion
-This project demonstrates a machine learning workflow, from data
-cleaning and exploratory analysis to model training, evaluation, and a
-Streamlit prediction application. It provided practical experience in
-data science and machine learning.
+
+## 11. Project Folder Structure
+
+The project contains the following files:
+
+**DataScience Project/**
+- app.py — Streamlit application.
+- house_price_model.pkl — Saved machine learning model and preprocessing objects.
+- house_price_prediction.csv — House-price dataset.
+- HousePricePredicition.ipynb — Jupyter Notebook containing data analysis and model development.
+- requirements.txt — Project dependencies.
+- README.md — Project documentation.
+
+## 12. Conclusion
+
+This project demonstrates how machine learning can be applied to house-price prediction.
+
+The project covers the complete data science workflow, including data cleaning, exploratory data analysis, feature engineering, model training, model evaluation, and application development.
+
+Among the evaluated models, the tuned Random Forest achieved the best test-set results compared with Linear Regression.
+
+The Streamlit application provides an interactive way to estimate house prices using property information.
+
+
+
+**Project:** House Price Prediction Using Machine Learning
+
+**Developed using Python and Streamlit.**
